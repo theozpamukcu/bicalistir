@@ -266,7 +266,7 @@ def ses_ekle(proje, ses):
         print(f"Ses videodan {a - v:.1f} sn uzun: son kare o kadar bekletildi.")
     else:
         komut = [ffmpeg, "-y", "-v", "error", "-i", str(video), "-i", str(ses),
-                 "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", ses_filtre]
+                 "-map", "0:v:0", "-map", "1:a:0", "]"-c:v", "copy", "-af", ses_filtre + ",apad"]
     komut += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(cikti)]
     subprocess.run(komut, check=True)
     print(f"Sesli video: {cikti} ({sure(ffmpeg, cikti):.1f} sn, ses -14 LUFS)")
